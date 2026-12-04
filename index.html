@@ -1096,6 +1096,14 @@
       <div id="asec-warga" class="panel-box hidden">
         <h3 style="color:var(--gold); margin-bottom:10px;">Daftar Warga RT 02 Bagusrangin</h3>
         <div id="adminWargaList"></div>
+
+        <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
+          <h4 style="color:var(--gold); font-size:0.95rem; margin-bottom:8px;">🔒 Ubah Kata Sandi Admin</h4>
+          <div class="form-group" style="margin-bottom:10px;">
+            <input type="password" id="newAdminPassInput" class="form-control" placeholder="Masukkan kata sandi Admin baru" />
+          </div>
+          <button type="button" class="btn-secondary" style="width:100%;" onclick="ubahSandiAdmin()">Simpan Kata Sandi Admin</button>
+        </div>
       </div>
     </main>
   </div>
@@ -1127,8 +1135,8 @@
   <script>
     const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
     const ADMIN_EMAIL = 'rt02bagusrangin@gmail.com';
+    const DEFAULT_ADMIN_PASS = 'parete02';
 
-    // Daftar warga dimulai bersih (0 akun contoh bawaan)
     const initialWarga = [];
 
     const initialInfo = [
@@ -1144,12 +1152,6 @@
 
     const initialQueue = [];
 
-    // Bersihkan penyimpanan lama agar email contoh tidak muncul kembali
-    localStorage.removeItem('rt02_final_warga');
-    localStorage.removeItem('rt02_final_queue');
-    localStorage.removeItem('rt02_warga');
-    localStorage.removeItem('rt02_warga_v2');
-
     let wargaList = JSON.parse(localStorage.getItem('rt02_clean_warga')) || initialWarga;
     let infoList = JSON.parse(localStorage.getItem('rt02_clean_info')) || initialInfo;
     let queueList = JSON.parse(localStorage.getItem('rt02_clean_queue')) || initialQueue;
@@ -1159,6 +1161,10 @@
     let currentUser = null;
     let tempFoto = '';
     let selectedQris = null;
+
+    function getAdminPassword() {
+      return localStorage.getItem('rt02_admin_pass') || DEFAULT_ADMIN_PASS;
+    }
 
     function getGreeting() {
       const h = new Date().getHours();
@@ -1210,6 +1216,11 @@
         return;
       }
 
+      if (email === ADMIN_EMAIL) {
+        showToast('Email tersebut khusus untuk akun Admin RT 02.');
+        return;
+      }
+
       const newUser = {
         email,
         nama,
@@ -1247,7 +1258,12 @@
         return;
       }
 
+      // Proteksi ketat Kata Sandi Admin
       if (email === ADMIN_EMAIL) {
+        if (pass !== getAdminPassword()) {
+          showToast('Kata sandi Admin salah! Akses ditolak.');
+          return;
+        }
         enterAdmin();
         return;
       }
@@ -1264,6 +1280,17 @@
       }
 
       enterWarga(user);
+    }
+
+    function ubahSandiAdmin() {
+      const baru = document.getElementById('newAdminPassInput').value.trim();
+      if (baru.length < 4) {
+        showToast('Kata sandi Admin minimal 4 karakter.');
+        return;
+      }
+      localStorage.setItem('rt02_admin_pass', baru);
+      document.getElementById('newAdminPassInput').value = '';
+      showToast('Kata sandi Admin berhasil diperbarui.');
     }
 
     function enterWarga(user) {
@@ -1297,6 +1324,7 @@
 
     function logout() {
       currentUser = null;
+      document.getElementById('loginPass').value = '';
       document.getElementById('view-warga').classList.add('hidden');
       document.getElementById('view-admin').classList.add('hidden');
       document.getElementById('mainHeader').classList.remove('hidden');
