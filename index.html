@@ -672,6 +672,17 @@
       cursor: pointer;
     }
 
+    .btn-del-sm {
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      color: #fca5a5;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .badge-baru {
       background: rgba(234, 179, 8, 0.2);
       border: 1px solid var(--gold);
@@ -776,7 +787,7 @@
       <div id="loginBox" class="panel-box">
         <div class="form-group">
           <label for="loginEmail">Alamat Email Terdaftar</label>
-          <input type="email" id="loginEmail" class="form-control" placeholder="contoh: tritri0611@gmail.com" autocomplete="email" />
+          <input type="email" id="loginEmail" class="form-control" placeholder="Masukkan alamat email Anda" autocomplete="email" />
         </div>
 
         <div class="form-group">
@@ -827,20 +838,18 @@
     </main>
 
     <!-- =========================================================
-         2. PORTAL WARGA (SESUAI SCREENSHOT 47066 & 47067)
+         2. PORTAL WARGA
          ========================================================= -->
     <main id="view-warga" class="hidden">
-      <!-- KARTU SAPAAN & PROFIL WARGA -->
       <div class="warga-profile-card">
-        <div id="wargaAvatar" class="warga-avatar" onclick="openPhotoModal()" title="Ketuk foto untuk mengganti">TR</div>
+        <div id="wargaAvatar" class="warga-avatar" onclick="openPhotoModal()" title="Ketuk foto untuk mengganti">W</div>
         <div class="warga-meta">
           <div id="wargaSapaan" class="warga-greet">Selamat Pagi, Warga</div>
-          <div id="wargaAlamat" class="warga-addr">Bagusrangin No. 19</div>
+          <div id="wargaAlamat" class="warga-addr">Bagusrangin RT 02</div>
         </div>
         <button type="button" class="btn-keluar" onclick="logout()">Keluar</button>
       </div>
 
-      <!-- PAPAN INFORMASI RT 02 -->
       <div class="info-board">
         <div class="board-head">
           <h3>📢 Papan Informasi RT 02</h3>
@@ -849,7 +858,6 @@
         <div id="wargaInfoBoardList"></div>
       </div>
 
-      <!-- 6 MENU UTAMA WARGA -->
       <div class="menu-grid">
         <div id="wcard-iuran" class="menu-card active" onclick="openWargaSection('iuran')">
           <span class="m-icon">💳</span>
@@ -883,7 +891,6 @@
         </div>
       </div>
 
-      <!-- SEKSI 1: STATUS PEMBAYARAN & KALENDER 12 BULAN -->
       <div id="wsec-iuran" class="panel-box">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <div>
@@ -908,7 +915,6 @@
         </div>
       </div>
 
-      <!-- SEKSI 2: SURAT PENGANTAR -->
       <div id="wsec-surat" class="panel-box hidden">
         <h3 style="color:var(--gold); margin-bottom:10px;">Pengajuan Surat Pengantar</h3>
         <div class="form-group">
@@ -927,7 +933,6 @@
         <button type="button" class="btn-masuk" onclick="kirimSurat()">AJUKAN SURAT PENGANTAR</button>
       </div>
 
-      <!-- SEKSI 3: LAPOR WARGA -->
       <div id="wsec-lapor" class="panel-box hidden">
         <h3 style="color:var(--gold); margin-bottom:10px;">Lapor Warga (Aduan Privat)</h3>
         <div class="form-group">
@@ -937,7 +942,6 @@
         <button type="button" class="btn-masuk" onclick="kirimLaporan()">KIRIM ADUAN KE PARETE</button>
       </div>
 
-      <!-- SEKSI 4: CHAT PARETE -->
       <div id="wsec-chat" class="panel-box hidden">
         <h3 style="color:var(--gold); margin-bottom:10px;">Chat Langsung Parete</h3>
         <div id="wargaChatBox" class="board-item" style="max-height:200px; overflow-y:auto;">
@@ -949,7 +953,6 @@
         <button type="button" class="btn-masuk" onclick="kirimChatWarga()">KIRIM PESAN</button>
       </div>
 
-      <!-- SEKSI 5: INFO & TATA TERTIB -->
       <div id="wsec-info" class="panel-box hidden">
         <h3 style="color:var(--gold); margin-bottom:10px;">Info &amp; Tata Tertib RT 02</h3>
         <div class="board-item">
@@ -962,7 +965,6 @@
         </div>
       </div>
 
-      <!-- SEKSI 6: DIREKTORI USAHA -->
       <div id="wsec-direktori" class="panel-box hidden">
         <h3 style="color:var(--gold); margin-bottom:10px;">Direktori Usaha &amp; Jasa Warga RT 02</h3>
         <div class="board-item">
@@ -977,7 +979,7 @@
     </main>
 
     <!-- =========================================================
-         3. PANEL KETUA RT 02 / ADMIN (SESUAI SCREENSHOT 47065)
+         3. PANEL KETUA RT 02 / ADMIN
          ========================================================= -->
     <main id="view-admin" class="hidden">
       <div class="admin-topbar">
@@ -993,35 +995,32 @@
         <button type="button" class="btn-keluar" onclick="logout()">Keluar</button>
       </div>
 
-      <!-- 3 KARTU STATISTIK -->
       <div class="stat-grid">
         <div class="stat-card">
           <div class="stat-head" style="color:#f87171;"><span class="dot-status dot-belum"></span> Belum</div>
-          <div id="statBelum" class="stat-num">80</div>
+          <div id="statBelum" class="stat-num">0</div>
           <div class="stat-sub">Tagihan Bulan</div>
         </div>
         <div class="stat-card">
           <div class="stat-head" style="color:#facc15;"><span class="dot-status dot-dicek"></span> Perlu ACC</div>
-          <div id="statDicek" class="stat-num" style="color:#facc15;">4</div>
+          <div id="statDicek" class="stat-num" style="color:#facc15;">0</div>
           <div class="stat-sub">Menunggu Cek</div>
         </div>
         <div class="stat-card">
           <div class="stat-head" style="color:#4ade80;"><span class="dot-status dot-lunas"></span> Lunas / ACC</div>
-          <div id="statLunas" class="stat-num">12</div>
+          <div id="statLunas" class="stat-num">0</div>
           <div class="stat-sub">Terverifikasi</div>
         </div>
       </div>
 
-      <!-- ANTREAN PERLU PERSETUJUAN (1-KLIK ACC) -->
       <div class="panel-box">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <h3 style="font-size:0.96rem; color:var(--gold); font-weight:800;">⚡ Antrean Perlu Persetujuan (1-Klik ACC)</h3>
-          <span id="queueCountBadge" style="background:var(--card-inner); border:1px solid var(--border); padding:3px 9px; border-radius:999px; font-size:0.76rem; color:var(--text-soft);">5 item</span>
+          <span id="queueCountBadge" style="background:var(--card-inner); border:1px solid var(--border); padding:3px 9px; border-radius:999px; font-size:0.76rem; color:var(--text-soft);">0 item</span>
         </div>
         <div id="adminQueueList"></div>
       </div>
 
-      <!-- 6 KARTU MENU ADMIN (INFO HANYA TERBITKAN PENGUMUMAN) -->
       <div class="menu-grid">
         <div id="acard-iuran" class="menu-card active" onclick="openAdminSection('iuran')">
           <span class="m-icon">💳</span>
@@ -1044,13 +1043,12 @@
           <div class="m-title">Info</div>
         </div>
         <div id="acard-warga" class="menu-card" onclick="openAdminSection('warga')">
-          <span class="badge-baru" id="badgeWargaBaru">1 Baru</span>
+          <span class="badge-baru" id="badgeWargaBaru">0 Warga</span>
           <span class="m-icon">👥</span>
           <div class="m-title">Data Warga</div>
         </div>
       </div>
 
-      <!-- KONTROL IURAN WAJIB & SAB -->
       <div id="asec-iuran" class="panel-box">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
           <h3 style="font-size:1.05rem; color:#fff; font-weight:800;">Kontrol Iuran Wajib &amp; SAB</h3>
@@ -1064,27 +1062,23 @@
         <div id="adminControlList"></div>
       </div>
 
-      <!-- ADMIN: SURAT PENGANTAR -->
       <div id="asec-surat" class="panel-box hidden">
         <h3 style="color:var(--gold); margin-bottom:10px;">Permohonan Surat Pengantar</h3>
         <div id="adminSuratList"></div>
       </div>
 
-      <!-- ADMIN: LAPOR WARGA -->
       <div id="asec-lapor" class="panel-box hidden">
         <h3 style="color:var(--gold); margin-bottom:10px;">Laporan Masuk Warga</h3>
         <div id="adminLaporanList"></div>
       </div>
 
-      <!-- ADMIN: CHAT WARGA -->
       <div id="asec-chat" class="panel-box hidden">
         <h3 style="color:var(--gold); margin-bottom:10px;">Pesan Masuk Warga</h3>
-        <div id="adminChatList" class="board-item">
-          <p><strong>tritri0611:</strong> Assalamu'alaikum Parete, izin konfirmasi transfer SAB bulan Februari.</p>
+        <div id="adminChatList">
+          <p style="font-size:0.88rem; color:var(--text-soft);">Belum ada pesan masuk warga.</p>
         </div>
       </div>
 
-      <!-- ADMIN: INFO (HANYA TERBITKAN PENGUMUMAN) -->
       <div id="asec-info" class="panel-box hidden">
         <h3 style="color:var(--gold); margin-bottom:10px;">Terbitkan Pengumuman</h3>
         <div class="form-group">
@@ -1099,7 +1093,6 @@
         <div id="adminInfoPublished" style="margin-top:12px;"></div>
       </div>
 
-      <!-- ADMIN: DATA WARGA -->
       <div id="asec-warga" class="panel-box hidden">
         <h3 style="color:var(--gold); margin-bottom:10px;">Daftar Warga RT 02 Bagusrangin</h3>
         <div id="adminWargaList"></div>
@@ -1111,7 +1104,7 @@
   <div id="photoModal" class="modal-bg hidden">
     <div class="modal-card">
       <h3 style="color: var(--gold);">Foto Profil Warga</h3>
-      <div id="modalPreview" class="modal-preview">TR</div>
+      <div id="modalPreview" class="modal-preview">W</div>
       <input type="file" id="photoInput" accept="image/*" style="margin-bottom: 12px; width: 100%; color: #fff;" onchange="previewPhoto(event)" />
       <button type="button" class="btn-masuk" onclick="savePhoto()">SIMPAN FOTO</button>
       <button type="button" class="btn-secondary" style="width:100%; margin-top:8px;" onclick="closePhotoModal()">Tutup</button>
@@ -1135,44 +1128,8 @@
     const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
     const ADMIN_EMAIL = 'rt02bagusrangin@gmail.com';
 
-    const initialWarga = [
-      {
-        email: 'andrei.t.prasetyo@gmail.com',
-        nama: 'andrei.t.prasetyo',
-        alamat: 'Bagusrangin No. 19',
-        pass: '123456',
-        foto: '',
-        wajib: ['lunas','lunas','lunas','belum','belum','belum','belum','belum','belum','belum','belum','belum'],
-        sab: ['lunas','dicek','belum','belum','belum','belum','belum','belum','belum','belum','belum','belum']
-      },
-      {
-        email: 'tritri0611@gmail.com',
-        nama: 'tritri0611',
-        alamat: 'Bagusrangin No. 08',
-        pass: '123456',
-        foto: '',
-        wajib: ['lunas','dicek','belum','belum','belum','belum','belum','belum','belum','belum','belum','belum'],
-        sab: ['lunas','lunas','dicek','belum','belum','belum','belum','belum','belum','belum','belum','belum']
-      },
-      {
-        email: 'mazz.novan@gmail.com',
-        nama: 'mazz.novan',
-        alamat: 'Bagusrangin No. 11',
-        pass: '123456',
-        foto: '',
-        wajib: ['lunas','lunas','dicek','belum','belum','belum','belum','belum','belum','belum','belum','belum'],
-        sab: ['lunas','lunas','belum','belum','belum','belum','belum','belum','belum','belum','belum','belum']
-      },
-      {
-        email: 'alifarayyan2611@gmail.com',
-        nama: 'alifarayyan2611',
-        alamat: 'Bagusrangin No. 22',
-        pass: '123456',
-        foto: '',
-        wajib: ['lunas','belum','belum','belum','belum','belum','belum','belum','belum','belum','belum','belum'],
-        sab: ['lunas','belum','belum','belum','belum','belum','belum','belum','belum','belum','belum','belum']
-      }
-    ];
+    // Daftar warga dimulai bersih (0 akun contoh bawaan)
+    const initialWarga = [];
 
     const initialInfo = [
       {
@@ -1185,19 +1142,19 @@
       }
     ];
 
-    const initialQueue = [
-      { id: 1, text: 'tritri0611 • Iuran Wajib (Feb)', hasBukti: true, email: 'tritri0611@gmail.com', jenis: 'wajib', idx: 1 },
-      { id: 2, text: 'tritri0611 • Sedekah Air Bersih (Mar)', hasBukti: true, email: 'tritri0611@gmail.com', jenis: 'sab', idx: 2 },
-      { id: 3, text: 'mazz.novan • Iuran Wajib (Mar)', hasBukti: true, email: 'mazz.novan@gmail.com', jenis: 'wajib', idx: 2 },
-      { id: 4, text: 'andrei.t.prasetyo • Sedekah Air Bersih (Feb)', hasBukti: true, email: 'andrei.t.prasetyo@gmail.com', jenis: 'sab', idx: 1 },
-      { id: 5, text: 'Pendaftar Baru: alifarayyan2611 (No. 22)', hasBukti: false, email: 'alifarayyan2611@gmail.com', jenis: 'reg', idx: 0 }
-    ];
+    const initialQueue = [];
 
-    let wargaList = JSON.parse(localStorage.getItem('rt02_final_warga')) || initialWarga;
-    let infoList = JSON.parse(localStorage.getItem('rt02_final_info')) || initialInfo;
-    let queueList = JSON.parse(localStorage.getItem('rt02_final_queue')) || initialQueue;
-    let suratList = JSON.parse(localStorage.getItem('rt02_final_surat')) || [];
-    let laporanList = JSON.parse(localStorage.getItem('rt02_final_laporan')) || [];
+    // Bersihkan penyimpanan lama agar email contoh tidak muncul kembali
+    localStorage.removeItem('rt02_final_warga');
+    localStorage.removeItem('rt02_final_queue');
+    localStorage.removeItem('rt02_warga');
+    localStorage.removeItem('rt02_warga_v2');
+
+    let wargaList = JSON.parse(localStorage.getItem('rt02_clean_warga')) || initialWarga;
+    let infoList = JSON.parse(localStorage.getItem('rt02_clean_info')) || initialInfo;
+    let queueList = JSON.parse(localStorage.getItem('rt02_clean_queue')) || initialQueue;
+    let suratList = JSON.parse(localStorage.getItem('rt02_clean_surat')) || [];
+    let laporanList = JSON.parse(localStorage.getItem('rt02_clean_laporan')) || [];
 
     let currentUser = null;
     let tempFoto = '';
@@ -1214,11 +1171,11 @@
     document.getElementById('loginGreetTitle').textContent = `${getGreeting()} Warga RT 02 Bagusrangin`;
 
     function saveAll() {
-      localStorage.setItem('rt02_final_warga', JSON.stringify(wargaList));
-      localStorage.setItem('rt02_final_info', JSON.stringify(infoList));
-      localStorage.setItem('rt02_final_queue', JSON.stringify(queueList));
-      localStorage.setItem('rt02_final_surat', JSON.stringify(suratList));
-      localStorage.setItem('rt02_final_laporan', JSON.stringify(laporanList));
+      localStorage.setItem('rt02_clean_warga', JSON.stringify(wargaList));
+      localStorage.setItem('rt02_clean_info', JSON.stringify(infoList));
+      localStorage.setItem('rt02_clean_queue', JSON.stringify(queueList));
+      localStorage.setItem('rt02_clean_surat', JSON.stringify(suratList));
+      localStorage.setItem('rt02_clean_laporan', JSON.stringify(laporanList));
     }
 
     function showToast(msg) {
@@ -1290,25 +1247,20 @@
         return;
       }
 
-      // Admin Login: rt02bagusrangin@gmail.com
       if (email === ADMIN_EMAIL) {
         enterAdmin();
         return;
       }
 
-      let user = wargaList.find(w => w.email === email);
+      const user = wargaList.find(w => w.email === email);
       if (!user) {
-        user = {
-          email,
-          nama: email.split('@')[0],
-          alamat: 'Bagusrangin RT 02',
-          pass,
-          foto: '',
-          wajib: Array(12).fill('belum'),
-          sab: Array(12).fill('belum')
-        };
-        wargaList.push(user);
-        saveAll();
+        showToast('Email belum terdaftar. Silakan ketuk "Daftar Warga Baru".');
+        return;
+      }
+
+      if (user.pass !== pass) {
+        showToast('Kata sandi tidak sesuai.');
+        return;
       }
 
       enterWarga(user);
@@ -1355,7 +1307,7 @@
 
     /* ==================== WARGA FUNCTIONS ==================== */
     function getInitials(name) {
-      if (!name) return 'TR';
+      if (!name) return 'W';
       const clean = name.replace(/[^a-zA-Z0-9 ]/g, ' ').trim();
       const parts = clean.split(/\s+/);
       if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
@@ -1367,7 +1319,7 @@
       if (currentUser && currentUser.foto) {
         box.innerHTML = `<img src="${currentUser.foto}" alt="Foto Profil" />`;
       } else {
-        box.textContent = getInitials(currentUser ? currentUser.nama : 'TR');
+        box.textContent = getInitials(currentUser ? currentUser.nama : 'W');
       }
     }
 
@@ -1525,12 +1477,10 @@
     }
 
     function renderAdminAll() {
-      // Hitung Statistik
-      let belum = 0, dicek = 0, lunas = 0;
+      let belum = 0, lunas = 0;
       wargaList.forEach(w => {
         [...w.wajib, ...w.sab].forEach(st => {
           if (st === 'belum') belum++;
-          else if (st === 'dicek') dicek++;
           else if (st === 'lunas') lunas++;
         });
       });
@@ -1538,8 +1488,8 @@
       document.getElementById('statDicek').textContent = queueList.length;
       document.getElementById('statLunas').textContent = lunas;
       document.getElementById('queueCountBadge').textContent = `${queueList.length} item`;
+      document.getElementById('badgeWargaBaru').textContent = `${wargaList.length} Warga`;
 
-      // Render Antrean 1-Klik ACC
       document.getElementById('adminQueueList').innerHTML = queueList.length
         ? queueList.map(q => `
             <div class="queue-item">
@@ -1550,37 +1500,37 @@
               </div>
             </div>
           `).join('')
-        : '<p style="font-size:0.86rem; color:var(--text-soft);">Semua antrean telah disetujui.</p>';
+        : '<p style="font-size:0.86rem; color:var(--text-soft);">Belum ada antrean persetujuan.</p>';
 
-      // Render Kontrol Iuran Wajib & SAB
-      document.getElementById('adminControlList').innerHTML = wargaList.map((w, wIndex) => `
-        <div class="cal-group">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <strong style="font-size:0.96rem; color:#fff;">${w.nama} <span style="color:var(--gold);">(${w.alamat.replace('Bagusrangin ', '')})</span></strong>
-            <small style="color:var(--text-muted); font-size:0.76rem;">${w.email}</small>
+      document.getElementById('adminControlList').innerHTML = wargaList.length
+        ? wargaList.map((w, wIndex) => `
+          <div class="cal-group">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong style="font-size:0.96rem; color:#fff;">${w.nama} <span style="color:var(--gold);">(${w.alamat.replace('Bagusrangin ', '')})</span></strong>
+              <small style="color:var(--text-muted); font-size:0.76rem;">${w.email}</small>
+            </div>
+            <div style="font-size:0.82rem; color:#93c5fd; font-weight:700; margin-bottom:6px;">💳 Iuran Wajib Bulanan:</div>
+            <div class="month-grid" style="grid-template-columns: repeat(6, 1fr); gap:5px; margin-bottom:10px;">
+              ${MONTHS.map((m, mIdx) => {
+                const st = w.wajib[mIdx] || 'belum';
+                return `<div class="month-cell ${st}" style="padding:6px 2px;" onclick="cycleAdminStatus(${wIndex}, 'wajib', ${mIdx})">
+                  <div class="month-name" style="font-size:0.76rem;"><span class="dot-status dot-${st}" style="width:7px;height:7px;"></span> ${m}</div>
+                </div>`;
+              }).join('')}
+            </div>
+            <div style="font-size:0.82rem; color:#7dd3fc; font-weight:700; margin-bottom:6px;">💧 Sedekah Air Bersih (SAB):</div>
+            <div class="month-grid" style="grid-template-columns: repeat(6, 1fr); gap:5px;">
+              ${MONTHS.map((m, mIdx) => {
+                const st = w.sab[mIdx] || 'belum';
+                return `<div class="month-cell ${st}" style="padding:6px 2px;" onclick="cycleAdminStatus(${wIndex}, 'sab', ${mIdx})">
+                  <div class="month-name" style="font-size:0.76rem;"><span class="dot-status dot-${st}" style="width:7px;height:7px;"></span> ${m}</div>
+                </div>`;
+              }).join('')}
+            </div>
           </div>
-          <div style="font-size:0.82rem; color:#93c5fd; font-weight:700; margin-bottom:6px;">💳 Iuran Wajib Bulanan:</div>
-          <div class="month-grid" style="grid-template-columns: repeat(6, 1fr); gap:5px; margin-bottom:10px;">
-            ${MONTHS.map((m, mIdx) => {
-              const st = w.wajib[mIdx] || 'belum';
-              return `<div class="month-cell ${st}" style="padding:6px 2px;" onclick="cycleAdminStatus(${wIndex}, 'wajib', ${mIdx})">
-                <div class="month-name" style="font-size:0.76rem;"><span class="dot-status dot-${st}" style="width:7px;height:7px;"></span> ${m}</div>
-              </div>`;
-            }).join('')}
-          </div>
-          <div style="font-size:0.82rem; color:#7dd3fc; font-weight:700; margin-bottom:6px;">💧 Sedekah Air Bersih (SAB):</div>
-          <div class="month-grid" style="grid-template-columns: repeat(6, 1fr); gap:5px;">
-            ${MONTHS.map((m, mIdx) => {
-              const st = w.sab[mIdx] || 'belum';
-              return `<div class="month-cell ${st}" style="padding:6px 2px;" onclick="cycleAdminStatus(${wIndex}, 'sab', ${mIdx})">
-                <div class="month-name" style="font-size:0.76rem;"><span class="dot-status dot-${st}" style="width:7px;height:7px;"></span> ${m}</div>
-              </div>`;
-            }).join('')}
-          </div>
-        </div>
-      `).join('');
+        `).join('')
+        : '<p style="font-size:0.86rem; color:var(--text-soft);">Belum ada warga terdaftar. Warga baru yang mendaftar akan otomatis muncul di sini.</p>';
 
-      // Render Surat, Laporan, Info, Warga
       document.getElementById('adminSuratList').innerHTML = suratList.length
         ? suratList.map(s => `<div class="board-item"><strong>${s.noReg} • ${s.jenis}</strong><p>${s.nama} (${s.alamat}) — ${s.ket}</p></div>`).join('')
         : '<p style="font-size:0.88rem; color:var(--text-soft);">Belum ada permohonan surat masuk.</p>';
@@ -1593,9 +1543,27 @@
         <div class="board-item"><strong>${i.judul}</strong><p>${i.isi}</p></div>
       `).join('');
 
-      document.getElementById('adminWargaList').innerHTML = wargaList.map(w => `
-        <div class="board-item"><strong>${w.nama} — ${w.alamat}</strong><p>${w.email}</p></div>
-      `).join('');
+      document.getElementById('adminWargaList').innerHTML = wargaList.length
+        ? wargaList.map((w, idx) => `
+          <div class="board-item" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <strong>${w.nama} — ${w.alamat}</strong>
+              <p>${w.email}</p>
+            </div>
+            <button type="button" class="btn-del-sm" onclick="hapusWarga(${idx})">Hapus</button>
+          </div>
+        `).join('')
+        : '<p style="font-size:0.88rem; color:var(--text-soft);">Belum ada alamat email warga yang terdaftar.</p>';
+    }
+
+    function hapusWarga(idx) {
+      const target = wargaList[idx];
+      if (!target) return;
+      queueList = queueList.filter(q => q.email !== target.email);
+      wargaList.splice(idx, 1);
+      saveAll();
+      renderAdminAll();
+      showToast('Akun warga dihapus.');
     }
 
     function accQueueItem(id) {
