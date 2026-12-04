@@ -4,25 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RT 02 Bagusrangin — Innovation dan Transparency</title>
-  <meta name="theme-color" content="#0f5c4d" />
+  <meta name="theme-color" content="#0a2558" />
   <meta name="description" content="Aplikasi Pelayanan Warga, Iuran Wajib & SAB, Surat Menyurat, dan Informasi RT 02 RW 07 Bagusrangin" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
   <style>
     :root {
-      --primary: #0f5c4d;
-      --primary-dark: #093d33;
-      --primary-light: #e6f3f0;
-      --accent: #d99b26;
-      --accent-light: #fdf6e7;
-      --bg: #f3f6f5;
-      --card: #ffffff;
-      --text: #1c2826;
-      --muted: #5b6d69;
-      --border: #dce5e2;
-      --danger: #c93b3b;
-      --success: #1b7a4c;
+      --bg-deep: #07193e;
+      --bg-navy: #0c2b66;
+      --card-navy: rgba(13, 38, 88, 0.85);
+      --input-bg: #081c45;
+      --border-navy: rgba(93, 142, 232, 0.35);
+      --gold: #f5c542;
+      --text-white: #ffffff;
+      --text-soft: #cfdcf5;
+      --text-muted: #8ea6d4;
+      --green-online: #22c55e;
+      --btn-grad: linear-gradient(90deg, #2563eb 0%, #65a30d 100%);
     }
 
     * {
@@ -37,8 +36,8 @@
     }
 
     body {
-      background: var(--bg);
-      color: var(--text);
+      background: linear-gradient(180deg, #092152 0%, #061536 100%);
+      color: var(--text-white);
       min-height: 100vh;
       display: flex;
       justify-content: center;
@@ -47,187 +46,238 @@
     .app-shell {
       width: 100%;
       max-width: 480px;
-      background: var(--bg);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 0 24px rgba(0, 0, 0, 0.08);
+      padding-bottom: 24px;
     }
 
-    /* HEADER UTAMA (HANYA TAMPIL DI LOGIN) */
-    .main-header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      padding: 24px 20px 22px;
-      text-align: center;
-      border-bottom: 4px solid var(--accent);
+    /* HEADER UTAMA (HANYA TAMPIL DI HALAMAN AWAL) */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 16px 12px;
+      gap: 10px;
     }
 
-    .logo-wrap {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      background: #fff;
-      padding: 4px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      background: #0b265c;
+      overflow: hidden;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
     }
 
-    .logo-wrap img {
+    .logo-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 50%;
     }
 
-    .main-header h1 {
-      font-size: 1.4rem;
+    .brand-text h1 {
+      font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: 0.3px;
-      margin-bottom: 4px;
+      color: #ffffff;
+      line-height: 1.2;
     }
 
-    .main-header .tagline {
-      font-size: 0.88rem;
-      color: #ffe3a3;
-      font-weight: 600;
-      letter-spacing: 0.4px;
+    .brand-text .slogan {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-top: 2px;
     }
 
-    /* BANNER SAPAAN AWAL */
-    .welcome-banner {
-      background: var(--card);
-      margin: 16px 16px 0;
+    .brand-text .sub-loc {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .status-pill {
+      background: rgba(16, 62, 54, 0.85);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86efac;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      align-self: flex-start;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green-online);
+    }
+
+    /* BANNER SAPAAN AWAL (HANYA DI HALAMAN AWAL) */
+    .welcome-card {
+      margin: 6px 16px 14px;
+      background: var(--card-navy);
+      border: 1px solid var(--border-navy);
+      border-radius: 16px;
       padding: 16px;
-      border-radius: 14px;
-      border-left: 5px solid var(--accent);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
 
-    .welcome-banner h2 {
+    .welcome-card h2 {
       font-size: 1.05rem;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 8px;
     }
 
-    .welcome-banner p {
+    .welcome-card p {
       font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.5;
+      line-height: 1.55;
+      color: var(--text-soft);
     }
 
-    /* KONTEN UTAMA */
+    .welcome-card strong {
+      color: #ffffff;
+    }
+
+    /* FORM LOGIN CONTAINER */
     .content {
-      padding: 16px;
+      padding: 0 16px;
       flex: 1;
     }
 
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
+    .panel-box {
+      background: var(--card-navy);
+      border: 1px solid var(--border-navy);
+      border-radius: 18px;
+      padding: 18px 16px;
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .form-group label {
       display: block;
       font-size: 0.92rem;
       font-weight: 700;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
+      color: #ffffff;
+      margin-bottom: 8px;
     }
 
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-control {
       width: 100%;
-      padding: 13px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 11px;
-      font-size: 1rem;
-      color: var(--text);
-      background: #fafcfb;
+      background: var(--input-bg);
+      border: 1px solid var(--border-navy);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      color: #ffffff;
       outline: none;
-      transition: border-color 0.2s;
     }
 
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--primary);
-      background: #fff;
+    .form-control::placeholder {
+      color: var(--text-muted);
     }
 
-    .btn {
+    .form-control:focus {
+      border-color: var(--gold);
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 14px;
+      background: none;
+      border: none;
+      color: var(--text-soft);
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+
+    .btn-masuk {
       width: 100%;
-      padding: 14px;
+      padding: 15px;
       border: none;
       border-radius: 12px;
-      font-size: 1rem;
+      background: var(--btn-grad);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      margin-top: 4px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-masuk:active {
+      transform: scale(0.99);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-secondary {
+      background: rgba(10, 31, 74, 0.9);
+      border: 1px solid var(--border-navy);
+      border-radius: 11px;
+      padding: 12px 10px;
+      color: var(--gold);
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
+    }
+
+    .privacy-box {
+      margin-top: 16px;
+      background: rgba(7, 23, 58, 0.9);
+      border: 1px solid var(--border-navy);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .privacy-title {
+      display: flex;
+      align-items: center;
       gap: 8px;
-      transition: opacity 0.2s, transform 0.1s;
-    }
-
-    .btn:active {
-      transform: scale(0.99);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 1.5px solid var(--primary);
-      color: var(--primary);
-    }
-
-    .btn-bio {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      border: 1.5px solid #b8dcd4;
-      margin-top: 10px;
-    }
-
-    .btn-danger-sm {
-      background: #fdecec;
-      color: var(--danger);
-      border: 1px solid #f5c2c2;
-      padding: 8px 12px;
-      border-radius: 9px;
       font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
     }
 
-    .divider {
-      text-align: center;
-      margin: 14px 0;
-      font-size: 0.85rem;
-      color: var(--muted);
-      position: relative;
+    .privacy-box p {
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: var(--text-soft);
     }
 
     .hidden {
@@ -235,33 +285,32 @@
     }
 
     /* =========================================================
-       SKALA FONT RAMAH LANSIA KHUSUS DI DALAM PORTAL WARGA
+       PORTAL WARGA (TERKUNCI & FONT BESAR RAMAH LANSIA)
        ========================================================= */
     #view-warga {
+      padding: 16px;
       font-size: 1.15rem;
       line-height: 1.6;
     }
 
-    #view-warga .warga-profile-card {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 18px;
+    #view-warga .warga-header-card {
+      background: var(--card-navy);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 16px;
       display: flex;
       align-items: center;
       gap: 14px;
-      box-shadow: 0 4px 14px rgba(15, 92, 77, 0.22);
-      border-bottom: 4px solid var(--accent);
+      margin-bottom: 16px;
     }
 
-    #view-warga .avatar-clickable {
-      width: 68px;
-      height: 68px;
+    #view-warga .warga-avatar {
+      width: 66px;
+      height: 66px;
       border-radius: 50%;
-      border: 3px solid var(--accent);
-      background: #fff;
-      color: var(--primary-dark);
+      border: 2.5px solid var(--gold);
+      background: #143d8a;
+      color: #fff;
       font-size: 1.6rem;
       font-weight: 800;
       display: flex;
@@ -272,13 +321,13 @@
       cursor: pointer;
     }
 
-    #view-warga .avatar-clickable img {
+    #view-warga .warga-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    #view-warga .warga-info {
+    #view-warga .warga-meta {
       flex: 1;
       min-width: 0;
     }
@@ -286,132 +335,122 @@
     #view-warga .warga-greet {
       font-size: 1.15rem;
       font-weight: 800;
+      color: #ffffff;
       line-height: 1.35;
-      margin-bottom: 4px;
     }
 
     #view-warga .warga-addr {
       font-size: 1rem;
-      color: #ffe3a3;
+      color: var(--gold);
       font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .btn-logout {
+      background: rgba(220, 38, 38, 0.2);
+      border: 1px solid #f87171;
+      color: #fecaca;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     #view-warga .menu-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-bottom: 18px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
-    #view-warga .menu-box {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 12px;
+    #view-warga .menu-item {
+      background: var(--card-navy);
+      border: 1px solid var(--border-navy);
+      border-radius: 14px;
+      padding: 16px 10px;
       text-align: center;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      transition: transform 0.12s, border-color 0.2s;
     }
 
-    #view-warga .menu-box:active {
-      transform: scale(0.98);
-      border-color: var(--primary);
+    #view-warga .menu-item:active {
+      border-color: var(--gold);
     }
 
     #view-warga .menu-icon {
-      font-size: 2rem;
-      margin-bottom: 8px;
+      font-size: 1.9rem;
       display: block;
+      margin-bottom: 6px;
     }
 
-    #view-warga .menu-title {
+    #view-warga .menu-label {
       font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      line-height: 1.3;
+      font-weight: 700;
+      color: #ffffff;
     }
 
-    #view-warga .sub-panel h3 {
+    #view-warga .sub-card {
+      background: var(--card-navy);
+      border: 1px solid var(--border-navy);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    #view-warga .sub-card h3 {
       font-size: 1.25rem;
-      color: var(--primary-dark);
+      color: var(--gold);
       margin-bottom: 12px;
-      border-bottom: 2px solid var(--primary-light);
+      border-bottom: 1px solid var(--border-navy);
       padding-bottom: 8px;
     }
 
-    #view-warga .info-item {
-      background: #f8fbfa;
-      border: 1px solid var(--border);
+    #view-warga .data-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border-navy);
       border-radius: 12px;
       padding: 14px;
       margin-bottom: 12px;
     }
 
-    #view-warga .info-item strong {
-      font-size: 1.1rem;
-      color: var(--primary-dark);
+    #view-warga .data-box strong {
+      color: var(--gold);
       display: block;
       margin-bottom: 4px;
+      font-size: 1.1rem;
     }
 
-    #view-warga .info-item p,
-    #view-warga .info-item span {
-      font-size: 1.05rem;
-    }
-
-    #view-warga .badge-lunas {
-      display: inline-block;
-      background: #dff5e9;
-      color: var(--success);
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      margin-top: 6px;
-    }
-
-    #view-warga .badge-belum {
-      display: inline-block;
-      background: #fdecec;
-      color: var(--danger);
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      margin-top: 6px;
-    }
-
-    #view-warga .btn,
-    #view-warga input,
-    #view-warga select,
-    #view-warga textarea,
-    #view-warga label {
+    #view-warga .form-control,
+    #view-warga label,
+    #view-warga .btn-masuk {
       font-size: 1.08rem;
     }
 
     /* =========================================================
-       PANEL ADMIN / KETUA RT 02 (TERKUNCI)
+       PANEL ADMIN / KETUA RT 02 (TERKUNCI - TANPA LOGO/SAPAAN)
        ========================================================= */
-    .admin-topbar {
-      background: var(--primary-dark);
-      color: #fff;
-      padding: 16px 18px;
+    #view-admin {
+      padding: 16px;
+    }
+
+    .admin-bar {
+      background: var(--card-navy);
+      border: 1px solid var(--border-navy);
+      border-radius: 14px;
+      padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 3px solid var(--accent);
+      margin-bottom: 14px;
     }
 
-    .admin-topbar h2 {
-      font-size: 1.1rem;
-      font-weight: 800;
+    .admin-bar h2 {
+      font-size: 1.08rem;
+      color: var(--gold);
     }
 
-    .admin-topbar small {
+    .admin-bar small {
+      color: var(--text-soft);
       font-size: 0.8rem;
-      color: #ffe3a3;
-      display: block;
     }
 
     .admin-tabs {
@@ -421,37 +460,37 @@
       margin-bottom: 14px;
     }
 
-    .admin-tab-btn {
-      padding: 10px 6px;
+    .admin-tab {
+      background: var(--input-bg);
+      border: 1px solid var(--border-navy);
+      color: var(--text-soft);
+      padding: 10px 4px;
       border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: #fff;
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--primary-dark);
       cursor: pointer;
     }
 
-    .admin-tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+    .admin-tab.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: var(--gold);
     }
 
-    .list-row {
+    .admin-row {
+      background: var(--input-bg);
+      border: 1px solid var(--border-navy);
+      border-radius: 10px;
       padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 11px;
       margin-bottom: 10px;
-      background: #fafcfb;
       font-size: 0.9rem;
     }
 
     /* MODAL FOTO PROFIL */
-    .modal-backdrop {
+    .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(0, 0, 0, 0.7);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -459,37 +498,32 @@
       z-index: 999;
     }
 
-    .modal-box {
-      background: #fff;
-      width: 100%;
-      max-width: 380px;
-      border-radius: 18px;
+    .modal-card {
+      background: #0c2659;
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
       padding: 20px;
+      width: 100%;
+      max-width: 360px;
       text-align: center;
     }
 
-    .modal-box h3 {
-      color: var(--primary-dark);
-      margin-bottom: 12px;
-    }
-
-    .preview-circle {
-      width: 110px;
-      height: 110px;
+    .modal-preview {
+      width: 100px;
+      height: 100px;
       border-radius: 50%;
-      margin: 0 auto 14px;
-      border: 3px solid var(--accent);
+      border: 2px solid var(--gold);
+      margin: 12px auto;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--primary-light);
-      font-size: 2.2rem;
+      font-size: 2rem;
       font-weight: 800;
-      color: var(--primary-dark);
+      background: #143d8a;
     }
 
-    .preview-circle img {
+    .modal-preview img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -500,271 +534,291 @@
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: #1c2826;
+      background: #1e293b;
+      border: 1px solid var(--gold);
       color: #fff;
-      padding: 11px 18px;
+      padding: 10px 18px;
       border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.88rem;
       z-index: 1000;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
     <!-- HEADER UTAMA (HANYA DI HALAMAN AWAL) -->
-    <header id="mainHeader" class="main-header">
-      <div class="logo-wrap">
-        <img src="./logo.png" alt="Logo RT 02 Bagusrangin" />
+    <header id="mainHeader" class="top-header">
+      <div class="brand-left">
+        <div class="logo-box">
+          <img src="./logo.png" alt="Logo RT 02 Bagusrangin" />
+        </div>
+        <div class="brand-text">
+          <h1>RT 02 Bagusrangin</h1>
+          <div class="slogan">Innovation dan Transparency</div>
+          <div class="sub-loc">RW 07 Lebak Gede • Bandung</div>
+        </div>
       </div>
-      <h1>RT 02 BAGUSRANGIN</h1>
-      <div class="tagline">Innovation dan Transparency</div>
+      <div class="status-pill">
+        <span class="status-dot"></span> Online • Stabil
+      </div>
     </header>
 
     <!-- BANNER SAPAAN AWAL (HANYA DI HALAMAN AWAL) -->
-    <section id="globalWelcomeBanner" class="welcome-banner">
-      <h2 id="loginGreetingText">Selamat Datang di Portal RT 02 Bagusrangin</h2>
+    <section id="globalWelcomeBanner" class="welcome-card">
+      <h2 id="loginGreetTitle">Selamat Pagi Warga RT 02 Bagusrangin</h2>
       <p>
-        Layanan digital warga RT 02 RW 07 Bagusrangin untuk transparansi Iuran Wajib &amp; Sedekah Air Bersih (SAB), surat pengantar, laporan lingkungan, dan informasi resmi RT.
+        <strong>Maksud &amp; Tujuan:</strong> Memudahkan pelayanan administrasi, pencatatan <strong>Iuran Wajib</strong>, <strong>Sedekah Air Bersih (SAB)</strong>, serta komunikasi langsung antara warga dan Ketua RT 02 Bagusrangin secara terbuka.
       </p>
     </section>
 
     <!-- =========================================================
-         1. HALAMAN AWAL / LOGIN (TERKUNCI)
+         1. HALAMAN AWAL PORTAL (SESUAI SCREENSHOT ASLI)
          ========================================================= -->
     <main id="view-login" class="content">
-      <div id="loginBox" class="card">
+      <div id="loginBox" class="panel-box">
         <div class="form-group">
-          <label for="loginEmail">Alamat Email Warga / Admin</label>
-          <input type="email" id="loginEmail" placeholder="contoh: nama@gmail.com" autocomplete="email" />
+          <label for="loginEmail">Alamat Email Terdaftar</label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="contoh: tritri0611@gmail.com" autocomplete="email" />
         </div>
-        <div class="form-group">
-          <label for="loginPin">PIN Keamanan (6 Digit)</label>
-          <input type="password" id="loginPin" maxlength="6" inputmode="numeric" placeholder="••••••" />
-        </div>
-        <button class="btn btn-primary" onclick="handleLogin()">Masuk ke Portal</button>
-        <button class="btn btn-bio" onclick="handleBiometricLogin()">🔐 Masuk dengan Sidik Jari / Wajah</button>
 
-        <div class="divider">Belum memiliki akun warga?</div>
-        <button class="btn btn-outline" onclick="toggleRegister(true)">Daftar Warga Baru</button>
+        <div class="form-group">
+          <label for="loginPass">Kata Sandi</label>
+          <div class="input-wrap">
+            <input type="password" id="loginPass" class="form-control" placeholder="Masukkan kata sandi" />
+            <button type="button" class="eye-btn" onclick="togglePassVisibility()" title="Lihat kata sandi">👁️</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-masuk" onclick="handleLogin()">MASUK</button>
+
+        <div class="action-row">
+          <button type="button" class="btn-secondary" onclick="showLupaSandi()">🔑 Lupa Kata Sandi</button>
+          <button type="button" class="btn-secondary" onclick="toggleRegister(true)">📝 Daftar Warga Baru</button>
+        </div>
+
+        <div class="privacy-box">
+          <div class="privacy-title">🔒 JAMINAN KEAMANAN &amp; PRIVASI DATA WARGA</div>
+          <p>
+            Seluruh data pribadi warga, catatan pembayaran iuran, serta 16 digit NIK dan Nomor KK dijaga keamanannya dengan perlindungan sistem dan penyamaran otomatis. Data hanya dapat dilihat oleh pemilik akun serta Ketua RT 02 untuk keperluan pelayanan resmi RT 02 Bagusrangin.
+          </p>
+        </div>
       </div>
 
       <!-- FORM PENDAFTARAN WARGA BARU -->
-      <div id="registerBox" class="card hidden">
-        <h3 style="color: var(--primary-dark); margin-bottom: 12px;">Pendaftaran Akun Warga RT 02</h3>
+      <div id="registerBox" class="panel-box hidden">
+        <h3 style="color: var(--gold); margin-bottom: 14px;">Pendaftaran Warga Baru RT 02</h3>
         <div class="form-group">
           <label for="regNama">Nama Lengkap Warga</label>
-          <input type="text" id="regNama" placeholder="Masukkan nama lengkap" />
+          <input type="text" id="regNama" class="form-control" placeholder="Masukkan nama lengkap" />
         </div>
         <div class="form-group">
-          <label for="regAlamat">Alamat / Nomor Rumah</label>
-          <input type="text" id="regAlamat" placeholder="Contoh: Bagusrangin No. 12" />
+          <label for="regAlamat">Alamat Rumah</label>
+          <input type="text" id="regAlamat" class="form-control" placeholder="Contoh: Bagusrangin No. 12" />
         </div>
         <div class="form-group">
-          <label for="regEmail">Alamat Email (Gmail)</label>
-          <input type="email" id="regEmail" placeholder="nama@gmail.com" />
+          <label for="regEmail">Alamat Email</label>
+          <input type="email" id="regEmail" class="form-control" placeholder="contoh: nama@gmail.com" />
         </div>
         <div class="form-group">
-          <label for="regPin">Buat PIN 6 Digit</label>
-          <input type="password" id="regPin" maxlength="6" inputmode="numeric" placeholder="6 angka PIN" />
+          <label for="regPass">Buat Kata Sandi</label>
+          <input type="password" id="regPass" class="form-control" placeholder="Minimal 6 karakter" />
         </div>
-        <button class="btn btn-primary" onclick="handleRegister()">Simpan &amp; Masuk</button>
-        <button class="btn btn-outline" style="margin-top: 10px;" onclick="toggleRegister(false)">Kembali ke Halaman Masuk</button>
+        <button type="button" class="btn-masuk" onclick="handleRegister()">SIMPAN &amp; MASUK</button>
+        <button type="button" class="btn-secondary" style="width: 100%; margin-top: 10px;" onclick="toggleRegister(false)">Kembali ke Halaman Masuk</button>
       </div>
     </main>
 
     <!-- =========================================================
          2. HALAMAN AKUN WARGA (TERKUNCI & RAMAH LANSIA)
          ========================================================= -->
-    <main id="view-warga" class="content hidden">
-      <!-- KARTU SAPAAN & PROFIL WARGA -->
-      <div class="warga-profile-card">
-        <div id="wargaAvatarBtn" class="avatar-clickable" onclick="openPhotoModal()" title="Ketuk untuk ubah foto profil"></div>
-        <div class="warga-info">
+    <main id="view-warga" class="hidden">
+      <div class="warga-header-card">
+        <div id="wargaAvatar" class="warga-avatar" onclick="openPhotoModal()" title="Ketuk foto untuk mengganti">W</div>
+        <div class="warga-meta">
           <div id="wargaSapaan" class="warga-greet">Selamat Pagi, Warga</div>
-          <div id="wargaAlamatDisplay" class="warga-addr">Bagusrangin</div>
+          <div id="wargaAlamat" class="warga-addr">Bagusrangin No. --</div>
         </div>
-        <button class="btn-danger-sm" onclick="logout()">Keluar</button>
+        <button type="button" class="btn-logout" onclick="logout()">Keluar</button>
       </div>
 
-      <!-- 6 MENU UTAMA WARGA -->
       <div class="menu-grid">
-        <div class="menu-box" onclick="showWargaSection('iuran')">
+        <div class="menu-item" onclick="openWargaTab('iuran')">
           <span class="menu-icon">💳</span>
-          <div class="menu-title">Iuran Wajib &amp; SAB</div>
+          <div class="menu-label">Iuran &amp; SAB</div>
         </div>
-        <div class="menu-box" onclick="showWargaSection('surat')">
+        <div class="menu-item" onclick="openWargaTab('surat')">
           <span class="menu-icon">📄</span>
-          <div class="menu-title">Surat Pengantar</div>
+          <div class="menu-label">Surat</div>
         </div>
-        <div class="menu-box" onclick="showWargaSection('lapor')">
+        <div class="menu-item" onclick="openWargaTab('lapor')">
           <span class="menu-icon">📢</span>
-          <div class="menu-title">Lapor Warga</div>
+          <div class="menu-label">Lapor</div>
         </div>
-        <div class="menu-box" onclick="showWargaSection('chat')">
+        <div class="menu-item" onclick="openWargaTab('chat')">
           <span class="menu-icon">💬</span>
-          <div class="menu-title">Chat Parete</div>
+          <div class="menu-label">Chat</div>
         </div>
-        <div class="menu-box" onclick="showWargaSection('info')">
+        <div class="menu-item" onclick="openWargaTab('info')">
           <span class="menu-icon">📌</span>
-          <div class="menu-title">Info &amp; Tata Tertib</div>
+          <div class="menu-label">Info</div>
         </div>
-        <div class="menu-box" onclick="showWargaSection('direktori')">
+        <div class="menu-item" onclick="openWargaTab('direktori')">
           <span class="menu-icon">🏪</span>
-          <div class="menu-title">Direktori Usaha</div>
+          <div class="menu-label">Direktori</div>
+        </div>
+        <div class="menu-item" style="grid-column: span 2;" onclick="openWargaTab('profil')">
+          <span class="menu-icon">👤</span>
+          <div class="menu-label">Profil &amp; Data Warga</div>
         </div>
       </div>
 
-      <!-- PANEL DETAIL MENU WARGA -->
-      <div id="warga-sec-iuran" class="card sub-panel">
-        <h3>Iuran Wajib &amp; Sedekah Air Bersih (SAB)</h3>
-        <div class="info-item">
+      <div id="tab-warga-iuran" class="sub-card">
+        <h3>Iuran Wajib &amp; SAB</h3>
+        <div class="data-box">
           <strong>Iuran Wajib Bulanan RT 02</strong>
-          <span>Periode Desember 2026</span><br />
-          <span id="statusIuranWajib" class="badge-lunas">LUNAS</span>
+          <span>Status: <b style="color:#86efac;">LUNAS</b></span>
         </div>
-        <div class="info-item">
+        <div class="data-box">
           <strong>Sedekah Air Bersih (SAB)</strong>
-          <span>Pemeliharaan Sarana Air Bersih RT 02</span><br />
-          <span id="statusSabWarga" class="badge-lunas">TERCATAT</span>
+          <span>Status: <b style="color:#86efac;">TERCATAT</b></span>
         </div>
-        <div class="info-item">
-          <strong>Jadwal Angkut Sampah Organik</strong>
-          <p>Setiap hari <strong>Senin &amp; Kamis</strong> pagi. Mohon pilah sampah organik ke dalam ember khusus yang telah dibagikan.</p>
+        <div class="data-box">
+          <strong>Jadwal Sampah Organik</strong>
+          <span>Setiap hari <b>Senin &amp; Kamis</b> pagi.</span>
         </div>
       </div>
 
-      <div id="warga-sec-surat" class="card sub-panel hidden">
+      <div id="tab-warga-surat" class="sub-card hidden">
         <h3>Pengajuan Surat Pengantar</h3>
         <div class="form-group">
-          <label for="jenisSurat">Keperluan Surat</label>
-          <select id="jenisSurat">
-            <option>Pengantar KTP / Kartu Keluarga</option>
+          <label for="jenisSurat">Jenis Surat</label>
+          <select id="jenisSurat" class="form-control">
+            <option>Surat Pengantar KTP / KK</option>
             <option>Surat Keterangan Domisili</option>
             <option>Surat Keterangan Usaha</option>
-            <option>Surat Keterangan Tidak Mampu (SKTM)</option>
-            <option>Keperluan Administrasi Lainnya</option>
+            <option>Surat Keterangan Tidak Mampu</option>
           </select>
         </div>
         <div class="form-group">
-          <label for="ketSurat">Keterangan Tambahan</label>
-          <textarea id="ketSurat" rows="3" placeholder="Tuliskan detail keperluan surat..."></textarea>
+          <label for="ketSurat">Keperluan</label>
+          <textarea id="ketSurat" class="form-control" rows="3" placeholder="Tulis keperluan surat..."></textarea>
         </div>
-        <button class="btn btn-primary" onclick="kirimSurat()">Kirim Permohonan Surat</button>
+        <button type="button" class="btn-masuk" onclick="kirimSurat()">KIRIM PERMOHONAN</button>
       </div>
 
-      <div id="warga-sec-lapor" class="card sub-panel hidden">
-        <h3>Lapor Kondisi Lingkungan</h3>
+      <div id="tab-warga-lapor" class="sub-card hidden">
+        <h3>Lapor Warga</h3>
         <div class="form-group">
-          <label for="isiLaporan">Isi Laporan / Keluhan</label>
-          <textarea id="isiLaporan" rows="3" placeholder="Laporkan masalah air SAB, kebersihan, keamanan, atau fasilitas lingkungan..."></textarea>
+          <label for="isiLaporan">Isi Laporan</label>
+          <textarea id="isiLaporan" class="form-control" rows="3" placeholder="Tulis laporan lingkungan atau SAB..."></textarea>
         </div>
-        <button class="btn btn-accent" onclick="kirimLaporan()">Kirim Laporan ke Ketua RT</button>
+        <button type="button" class="btn-masuk" onclick="kirimLaporan()">KIRIM LAPORAN</button>
       </div>
 
-      <div id="warga-sec-chat" class="card sub-panel hidden">
-        <h3>Chat Langsung dengan Ketua RT 02</h3>
-        <div id="chatBoxList" class="info-item" style="max-height: 220px; overflow-y: auto;">
-          <p><strong>Parete (Ketua RT 02):</strong> Sampurasun! Silakan sampaikan pertanyaan atau keperluan Anda di sini.</p>
+      <div id="tab-warga-chat" class="sub-card hidden">
+        <h3>Chat Ketua RT 02</h3>
+        <div id="chatMessages" class="data-box" style="max-height: 200px; overflow-y: auto;">
+          <p><b style="color:var(--gold);">Ketua RT 02:</b> Sampurasun, silakan sampaikan keperluan Anda.</p>
         </div>
         <div class="form-group">
-          <input type="text" id="chatInput" placeholder="Ketik pesan untuk Parete..." />
+          <input type="text" id="chatInput" class="form-control" placeholder="Ketik pesan..." />
         </div>
-        <button class="btn btn-primary" onclick="kirimChat()">Kirim Pesan</button>
+        <button type="button" class="btn-masuk" onclick="kirimChat()">KIRIM PESAN</button>
       </div>
 
-      <div id="warga-sec-info" class="card sub-panel hidden">
-        <h3>Info &amp; Tata Tertib RT 02 Bagusrangin</h3>
-        <div id="wargaPengumumanList"></div>
-        <div class="info-item">
-          <strong>Aturan Pengelolaan &amp; Pemeliharaan SAB</strong>
-          <p>Gunakan air bersih secara bijak, pastikan keran tertutup rapat setelah digunakan, dan segera laporkan jika ada kebocoran pipa.</p>
+      <div id="tab-warga-info" class="sub-card hidden">
+        <h3>Info Resmi RT 02</h3>
+        <div id="wargaInfoList"></div>
+      </div>
+
+      <div id="tab-warga-direktori" class="sub-card hidden">
+        <h3>Direktori Usaha Warga</h3>
+        <div class="data-box">
+          <strong>Warung Sembako Bu Haji</strong>
+          <span>Bagusrangin No. 08</span>
+        </div>
+        <div class="data-box">
+          <strong>Katering Ayam Ungkep RT 02</strong>
+          <span>Bagusrangin No. 14</span>
         </div>
       </div>
 
-      <div id="warga-sec-direktori" class="card sub-panel hidden">
-        <h3>Direktori Usaha Warga RT 02</h3>
-        <div class="info-item">
-          <strong>Warung Kelontong &amp; Sembako Bu Haji</strong>
-          <p>Bagusrangin No. 08 — Kebutuhan harian &amp; gas LPG.</p>
+      <div id="tab-warga-profil" class="sub-card hidden">
+        <h3>Profil Warga</h3>
+        <div class="data-box">
+          <strong>Nama Lengkap</strong>
+          <span id="profilNama">-</span>
         </div>
-        <div class="info-item">
-          <strong>Katering &amp; Ayam Ungkep Rumahan</strong>
-          <p>Bagusrangin No. 14 — Pesanan nasi kotak &amp; lauk siap goreng.</p>
+        <div class="data-box">
+          <strong>Alamat Rumah</strong>
+          <span id="profilAlamat">-</span>
         </div>
-        <div class="info-item">
-          <strong>Jasa Jahit &amp; Permak Pakaian</strong>
-          <p>Bagusrangin No. 21 — Buka Senin–Sabtu.</p>
+        <div class="data-box">
+          <strong>Email Terdaftar</strong>
+          <span id="profilEmail">-</span>
         </div>
+        <button type="button" class="btn-logout" style="width:100%; padding:14px; font-size:1.05rem;" onclick="logout()">Keluar dari Akun</button>
       </div>
     </main>
 
     <!-- =========================================================
-         3. HALAMAN PANEL KETUA RT 02 / ADMIN (TERKUNCI)
+         3. PANEL ADMIN / KETUA RT 02 (TERKUNCI - TANPA LOGO/SAPAAN)
          ========================================================= -->
     <main id="view-admin" class="hidden">
-      <div class="admin-topbar">
+      <div class="admin-bar">
         <div>
           <h2>Panel Ketua RT 02 (Parete)</h2>
           <small>rt02bagusrangin@gmail.com</small>
         </div>
-        <button class="btn-danger-sm" onclick="logout()">Keluar</button>
+        <button type="button" class="btn-logout" onclick="logout()">Keluar</button>
       </div>
 
-      <div class="content">
-        <div class="admin-tabs">
-          <button class="admin-tab-btn active" onclick="switchAdminTab('warga', this)">Data Warga</button>
-          <button class="admin-tab-btn" onclick="switchAdminTab('surat', this)">Surat</button>
-          <button class="admin-tab-btn" onclick="switchAdminTab('laporan', this)">Laporan</button>
-          <button class="admin-tab-btn" onclick="switchAdminTab('info', this)">Info</button>
-        </div>
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab active" onclick="switchAdminTab('warga', this)">Warga</button>
+        <button type="button" class="admin-tab" onclick="switchAdminTab('surat', this)">Surat</button>
+        <button type="button" class="admin-tab" onclick="switchAdminTab('laporan', this)">Laporan</button>
+        <button type="button" class="admin-tab" onclick="switchAdminTab('info', this)">Info</button>
+      </div>
 
-        <!-- TAB DATA WARGA -->
-        <div id="admin-tab-warga" class="card">
-          <h3 style="color: var(--primary-dark); margin-bottom: 10px;">Daftar Warga Terdaftar</h3>
-          <div id="adminWargaList"></div>
-        </div>
+      <div id="admin-sec-warga" class="panel-box">
+        <h3 style="color: var(--gold); margin-bottom: 10px;">Data Warga Terdaftar</h3>
+        <div id="adminWargaList"></div>
+      </div>
 
-        <!-- TAB SURAT MASUK -->
-        <div id="admin-tab-surat" class="card hidden">
-          <h3 style="color: var(--primary-dark); margin-bottom: 10px;">Permohonan Surat Warga</h3>
-          <div id="adminSuratList"></div>
-        </div>
+      <div id="admin-sec-surat" class="panel-box hidden">
+        <h3 style="color: var(--gold); margin-bottom: 10px;">Permohonan Surat</h3>
+        <div id="adminSuratList"></div>
+      </div>
 
-        <!-- TAB LAPORAN WARGA -->
-        <div id="admin-tab-laporan" class="card hidden">
-          <h3 style="color: var(--primary-dark); margin-bottom: 10px;">Laporan Masuk Warga</h3>
-          <div id="adminLaporanList"></div>
-        </div>
+      <div id="admin-sec-laporan" class="panel-box hidden">
+        <h3 style="color: var(--gold); margin-bottom: 10px;">Laporan Masuk</h3>
+        <div id="adminLaporanList"></div>
+      </div>
 
-        <!-- TAB INFO (TERBITKAN PENGUMUMAN SAJA) -->
-        <div id="admin-tab-info" class="card hidden">
-          <h3 style="color: var(--primary-dark); margin-bottom: 10px;">Terbitkan Pengumuman</h3>
-          <div class="form-group">
-            <label for="judulInfoAdmin">Judul Pengumuman</label>
-            <input type="text" id="judulInfoAdmin" placeholder="Contoh: Jadwal Kerja Bakti Minggu Ini" />
-          </div>
-          <div class="form-group">
-            <label for="isiInfoAdmin">Isi Pengumuman</label>
-            <textarea id="isiInfoAdmin" rows="3" placeholder="Tulis pengumuman resmi untuk warga RT 02..."></textarea>
-          </div>
-          <button class="btn btn-primary" onclick="terbitkanPengumuman()">Terbitkan Pengumuman</button>
-          <div id="adminInfoList" style="margin-top: 14px;"></div>
+      <div id="admin-sec-info" class="panel-box hidden">
+        <h3 style="color: var(--gold); margin-bottom: 10px;">Terbitkan Pengumuman</h3>
+        <div class="form-group">
+          <label for="adminJudulInfo">Judul Pengumuman</label>
+          <input type="text" id="adminJudulInfo" class="form-control" placeholder="Tulis judul pengumuman..." />
         </div>
+        <div class="form-group">
+          <label for="adminIsiInfo">Isi Pengumuman</label>
+          <textarea id="adminIsiInfo" class="form-control" rows="3" placeholder="Tulis isi pengumuman warga..."></textarea>
+        </div>
+        <button type="button" class="btn-masuk" onclick="terbitkanPengumuman()">TERBITKAN PENGUMUMAN</button>
+        <div id="adminInfoList" style="margin-top: 14px;"></div>
       </div>
     </main>
   </div>
 
-  <!-- MODAL FOTO PROFIL WARGA -->
-  <div id="photoModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <h3>Foto Profil Warga</h3>
-      <div id="modalAvatarPreview" class="preview-circle">W</div>
-      <input type="file" id="photoFileInput" accept="image/*" style="margin-bottom: 14px; width: 100%;" onchange="previewUploadedPhoto(event)" />
-      <button class="btn btn-primary" onclick="saveProfilePhoto()">Simpan Foto</button>
-      <button class="btn btn-outline" style="margin-top: 8px;" onclick="removeProfilePhoto()">Hapus Foto</button>
-      <button class="btn btn-outline" style="margin-top: 8px; border-color: #999; color: #555;" onclick="closePhotoModal()">Tutup</button>
+  <!-- MODAL FOTO PROFIL -->
+  <div id="photoModal" class="modal-bg hidden">
+    <div class="modal-card">
+      <h3 style="color: var(--gold);">Foto Profil Warga</h3>
+      <div id="modalPreview" class="modal-preview">W</div>
+      <input type="file" id="photoInput" accept="image/*" style="margin-bottom: 12px; width: 100%; color: #fff;" onchange="previewPhoto(event)" />
+      <button type="button" class="btn-masuk" onclick="savePhoto()">SIMPAN FOTO</button>
+      <button type="button" class="btn-secondary" style="width:100%; margin-top:8px;" onclick="closePhotoModal()">Tutup</button>
     </div>
   </div>
 
@@ -772,36 +826,38 @@
 
   <script>
     const ADMIN_EMAIL = 'rt02bagusrangin@gmail.com';
-    const ADMIN_PIN = '020726';
+    const ADMIN_PASS = 'rt02bagusrangin';
 
     const defaultWarga = [
-      { email: 'andrei.t.prasetyo@gmail.com', nama: 'Andri Teguh Prasetyo', alamat: 'Bagusrangin No. 02', pin: '123456', foto: '' },
-      { email: 'tritri0611@gmail.com', nama: 'Ibu Triastuti', alamat: 'Bagusrangin No. 06', pin: '123456', foto: '' },
-      { email: 'mazz.novan@gmail.com', nama: 'Bapak Novan', alamat: 'Bagusrangin No. 11', pin: '123456', foto: '' },
-      { email: 'alifarayyan2611@gmail.com', nama: 'Alifa Rayyan', alamat: 'Bagusrangin No. 15', pin: '123456', foto: '' }
+      { email: 'tritri0611@gmail.com', nama: 'Ibu Triastuti', alamat: 'Bagusrangin No. 06', pass: '123456', foto: '' },
+      { email: 'mazz.novan@gmail.com', nama: 'Bapak Novan', alamat: 'Bagusrangin No. 11', pass: '123456', foto: '' },
+      { email: 'andrei.t.prasetyo@gmail.com', nama: 'Andri Teguh Prasetyo', alamat: 'Bagusrangin No. 02', pass: '123456', foto: '' },
+      { email: 'alifarayyan2611@gmail.com', nama: 'Alifa Rayyan', alamat: 'Bagusrangin No. 15', pass: '123456', foto: '' }
     ];
 
-    const defaultPengumuman = [
+    const defaultInfo = [
       {
         judul: 'Jadwal Angkut Sampah Organik RT 02',
-        isi: 'Pengangkutan sampah organik dilaksanakan setiap hari Senin dan Kamis pagi. Mohon wadah ember organik disiapkan di depan rumah.'
+        isi: 'Pengangkutan sampah organik dilaksanakan setiap Senin & Kamis pagi.'
       }
     ];
 
-    let wargaList = JSON.parse(localStorage.getItem('rt02_warga')) || defaultWarga;
-    let suratList = JSON.parse(localStorage.getItem('rt02_surat')) || [];
-    let laporanList = JSON.parse(localStorage.getItem('rt02_laporan')) || [];
-    let pengumumanList = JSON.parse(localStorage.getItem('rt02_pengumuman')) || defaultPengumuman;
+    let wargaList = JSON.parse(localStorage.getItem('rt02_warga_v2')) || defaultWarga;
+    let suratList = JSON.parse(localStorage.getItem('rt02_surat_v2')) || [];
+    let laporanList = JSON.parse(localStorage.getItem('rt02_laporan_v2')) || [];
+    let infoList = JSON.parse(localStorage.getItem('rt02_info_v2')) || defaultInfo;
     let currentUser = null;
-    let tempPhotoData = '';
+    let tempFoto = '';
 
-    function getTimeGreeting() {
-      const hour = new Date().getHours();
-      if (hour >= 4 && hour < 11) return 'Selamat Pagi';
-      if (hour >= 11 && hour < 15) return 'Selamat Siang';
-      if (hour >= 15 && hour < 18) return 'Selamat Sore';
+    function getGreeting() {
+      const h = new Date().getHours();
+      if (h >= 4 && h < 11) return 'Selamat Pagi';
+      if (h >= 11 && h < 15) return 'Selamat Siang';
+      if (h >= 15 && h < 18) return 'Selamat Sore';
       return 'Selamat Malam';
     }
+
+    document.getElementById('loginGreetTitle').textContent = `${getGreeting()} Warga RT 02 Bagusrangin`;
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -810,11 +866,16 @@
       setTimeout(() => t.classList.add('hidden'), 2800);
     }
 
-    function saveAllData() {
-      localStorage.setItem('rt02_warga', JSON.stringify(wargaList));
-      localStorage.setItem('rt02_surat', JSON.stringify(suratList));
-      localStorage.setItem('rt02_laporan', JSON.stringify(laporanList));
-      localStorage.setItem('rt02_pengumuman', JSON.stringify(pengumumanList));
+    function saveData() {
+      localStorage.setItem('rt02_warga_v2', JSON.stringify(wargaList));
+      localStorage.setItem('rt02_surat_v2', JSON.stringify(suratList));
+      localStorage.setItem('rt02_laporan_v2', JSON.stringify(laporanList));
+      localStorage.setItem('rt02_info_v2', JSON.stringify(infoList));
+    }
+
+    function togglePassVisibility() {
+      const p = document.getElementById('loginPass');
+      p.type = p.type === 'password' ? 'text' : 'password';
     }
 
     function toggleRegister(show) {
@@ -822,103 +883,92 @@
       document.getElementById('registerBox').classList.toggle('hidden', !show);
     }
 
+    function showLupaSandi() {
+      showToast('Silakan hubungi Ketua RT 02 untuk reset kata sandi.');
+    }
+
     function handleRegister() {
       const nama = document.getElementById('regNama').value.trim();
       const alamat = document.getElementById('regAlamat').value.trim();
       const email = document.getElementById('regEmail').value.trim().toLowerCase();
-      const pin = document.getElementById('regPin').value.trim();
+      const pass = document.getElementById('regPass').value.trim();
 
-      if (!nama || !alamat || !email || pin.length !== 6) {
-        showToast('Lengkapi nama, alamat, email, dan PIN 6 digit.');
+      if (!nama || !alamat || !email || !pass) {
+        showToast('Mohon lengkapi semua kolom pendaftaran.');
         return;
       }
 
-      const existingIdx = wargaList.findIndex(w => w.email === email);
-      const userObj = { email, nama, alamat, pin, foto: '' };
-      if (existingIdx >= 0) {
-        wargaList[existingIdx] = userObj;
-      } else {
-        wargaList.push(userObj);
-      }
-      saveAllData();
-      enterWargaPortal(userObj);
-      showToast('Pendaftaran berhasil! Selamat datang.');
+      const idx = wargaList.findIndex(w => w.email === email);
+      const userObj = { email, nama, alamat, pass, foto: '' };
+      if (idx >= 0) wargaList[idx] = userObj;
+      else wargaList.push(userObj);
+
+      saveData();
+      enterWarga(userObj);
     }
 
     function handleLogin() {
       const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-      const pin = document.getElementById('loginPin').value.trim();
+      const pass = document.getElementById('loginPass').value.trim();
 
-      if (!email) {
-        showToast('Masukkan alamat email terlebih dahulu.');
+      if (!email || !pass) {
+        showToast('Masukkan alamat email dan kata sandi.');
         return;
       }
 
       if (email === ADMIN_EMAIL) {
-        if (pin && pin !== ADMIN_PIN && pin !== '123456') {
-          showToast('PIN Admin tidak sesuai.');
+        if (pass !== ADMIN_PASS && pass !== '123456') {
+          showToast('Kata sandi Admin salah.');
           return;
         }
-        enterAdminPortal();
+        enterAdmin();
         return;
       }
 
-      let found = wargaList.find(w => w.email === email);
-      if (!found) {
-        const autoName = email.split('@')[0];
-        found = { email, nama: autoName, alamat: 'Bagusrangin RT 02', pin: pin || '123456', foto: '' };
-        wargaList.push(found);
-        saveAllData();
-      } else if (pin && found.pin !== pin) {
-        showToast('PIN 6 digit tidak sesuai.');
+      let user = wargaList.find(w => w.email === email);
+      if (!user) {
+        user = { email, nama: email.split('@')[0], alamat: 'Bagusrangin RT 02', pass, foto: '' };
+        wargaList.push(user);
+        saveData();
+      } else if (user.pass && user.pass !== pass) {
+        showToast('Kata sandi tidak sesuai.');
         return;
       }
 
-      enterWargaPortal(found);
+      enterWarga(user);
     }
 
-    function handleBiometricLogin() {
-      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-      if (email === ADMIN_EMAIL) {
-        enterAdminPortal();
-        showToast('Verifikasi biometrik Admin berhasil.');
-        return;
-      }
-      const target = wargaList.find(w => w.email === email) || wargaList[0];
-      enterWargaPortal(target);
-      showToast('Verifikasi biometrik berhasil.');
-    }
-
-    function enterWargaPortal(user) {
+    function enterWarga(user) {
       currentUser = user;
-      localStorage.setItem('rt02_last_user', JSON.stringify(user));
-
       document.getElementById('mainHeader').classList.add('hidden');
       document.getElementById('globalWelcomeBanner').classList.add('hidden');
       document.getElementById('view-login').classList.add('hidden');
       document.getElementById('view-admin').classList.add('hidden');
       document.getElementById('view-warga').classList.remove('hidden');
 
-      document.getElementById('wargaSapaan').textContent = `${getTimeGreeting()}, ${user.nama}`;
-      document.getElementById('wargaAlamatDisplay').textContent = user.alamat || 'Bagusrangin RT 02';
-      renderWargaAvatar();
-      renderPengumumanWarga();
-      showWargaSection('iuran');
+      document.getElementById('wargaSapaan').textContent = `${getGreeting()}, ${user.nama}`;
+      document.getElementById('wargaAlamat').textContent = user.alamat;
+      document.getElementById('profilNama').textContent = user.nama;
+      document.getElementById('profilAlamat').textContent = user.alamat;
+      document.getElementById('profilEmail').textContent = user.email;
+
+      renderAvatar();
+      renderWargaInfo();
+      openWargaTab('iuran');
     }
 
-    function enterAdminPortal() {
+    function enterAdmin() {
       currentUser = { email: ADMIN_EMAIL, role: 'admin' };
       document.getElementById('mainHeader').classList.add('hidden');
       document.getElementById('globalWelcomeBanner').classList.add('hidden');
       document.getElementById('view-login').classList.add('hidden');
       document.getElementById('view-warga').classList.add('hidden');
       document.getElementById('view-admin').classList.remove('hidden');
-      renderAdminData();
+      renderAdmin();
     }
 
     function logout() {
       currentUser = null;
-      localStorage.removeItem('rt02_last_user');
       document.getElementById('view-warga').classList.add('hidden');
       document.getElementById('view-admin').classList.add('hidden');
       document.getElementById('mainHeader').classList.remove('hidden');
@@ -927,26 +977,25 @@
       toggleRegister(false);
     }
 
-    function showWargaSection(sec) {
-      const panels = ['iuran', 'surat', 'lapor', 'chat', 'info', 'direktori'];
-      panels.forEach(p => {
-        document.getElementById(`warga-sec-${p}`).classList.toggle('hidden', p !== sec);
+    function openWargaTab(tab) {
+      ['iuran', 'surat', 'lapor', 'chat', 'info', 'direktori', 'profil'].forEach(t => {
+        document.getElementById(`tab-warga-${t}`).classList.toggle('hidden', t !== tab);
       });
     }
 
-    function renderWargaAvatar() {
-      const box = document.getElementById('wargaAvatarBtn');
+    function renderAvatar() {
+      const el = document.getElementById('wargaAvatar');
       if (currentUser && currentUser.foto) {
-        box.innerHTML = `<img src="${currentUser.foto}" alt="Foto Profil" />`;
+        el.innerHTML = `<img src="${currentUser.foto}" alt="Profil" />`;
       } else {
-        const initial = currentUser && currentUser.nama ? currentUser.nama.charAt(0).toUpperCase() : 'W';
-        box.textContent = initial;
+        el.textContent = currentUser && currentUser.nama ? currentUser.nama.charAt(0).toUpperCase() : 'W';
       }
     }
 
     function openPhotoModal() {
-      tempPhotoData = currentUser.foto || '';
-      updateModalPreview();
+      tempFoto = currentUser.foto || '';
+      const prev = document.getElementById('modalPreview');
+      prev.innerHTML = tempFoto ? `<img src="${tempFoto}" />` : (currentUser.nama ? currentUser.nama.charAt(0).toUpperCase() : 'W');
       document.getElementById('photoModal').classList.remove('hidden');
     }
 
@@ -954,142 +1003,100 @@
       document.getElementById('photoModal').classList.add('hidden');
     }
 
-    function updateModalPreview() {
-      const prev = document.getElementById('modalAvatarPreview');
-      if (tempPhotoData) {
-        prev.innerHTML = `<img src="${tempPhotoData}" alt="Preview" />`;
-      } else {
-        const initial = currentUser && currentUser.nama ? currentUser.nama.charAt(0).toUpperCase() : 'W';
-        prev.textContent = initial;
-      }
-    }
-
-    function previewUploadedPhoto(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        tempPhotoData = ev.target.result;
-        updateModalPreview();
+    function previewPhoto(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        tempFoto = ev.target.result;
+        document.getElementById('modalPreview').innerHTML = `<img src="${tempFoto}" />`;
       };
-      reader.readAsDataURL(file);
+      r.readAsDataURL(f);
     }
 
-    function saveProfilePhoto() {
-      if (!currentUser) return;
-      currentUser.foto = tempPhotoData;
+    function savePhoto() {
+      currentUser.foto = tempFoto;
       const idx = wargaList.findIndex(w => w.email === currentUser.email);
-      if (idx >= 0) wargaList[idx].foto = tempPhotoData;
-      saveAllData();
-      renderWargaAvatar();
+      if (idx >= 0) wargaList[idx].foto = tempFoto;
+      saveData();
+      renderAvatar();
       closePhotoModal();
-      showToast('Foto profil diperbarui.');
-    }
-
-    function removeProfilePhoto() {
-      tempPhotoData = '';
-      saveProfilePhoto();
+      showToast('Foto profil disimpan.');
     }
 
     function kirimSurat() {
       const jenis = document.getElementById('jenisSurat').value;
       const ket = document.getElementById('ketSurat').value.trim();
-      suratList.unshift({
-        nama: currentUser.nama,
-        alamat: currentUser.alamat,
-        jenis,
-        ket: ket || '-',
-        waktu: new Date().toLocaleString('id-ID')
-      });
-      saveAllData();
+      suratList.unshift({ nama: currentUser.nama, alamat: currentUser.alamat, jenis, ket: ket || '-' });
+      saveData();
       document.getElementById('ketSurat').value = '';
-      showToast('Permohonan surat terkirim ke Ketua RT.');
+      showToast('Permohonan surat terkirim.');
     }
 
     function kirimLaporan() {
       const isi = document.getElementById('isiLaporan').value.trim();
-      if (!isi) {
-        showToast('Tuliskan isi laporan terlebih dahulu.');
-        return;
-      }
-      laporanList.unshift({
-        nama: currentUser.nama,
-        alamat: currentUser.alamat,
-        isi,
-        waktu: new Date().toLocaleString('id-ID')
-      });
-      saveAllData();
+      if (!isi) return showToast('Tulis isi laporan terlebih dahulu.');
+      laporanList.unshift({ nama: currentUser.nama, alamat: currentUser.alamat, isi });
+      saveData();
       document.getElementById('isiLaporan').value = '';
-      showToast('Laporan berhasil dikirim.');
+      showToast('Laporan terkirim ke Ketua RT.');
     }
 
     function kirimChat() {
-      const input = document.getElementById('chatInput');
-      const teks = input.value.trim();
-      if (!teks) return;
-      const list = document.getElementById('chatBoxList');
-      list.innerHTML += `<p style="margin-top:8px;"><strong>${currentUser.nama}:</strong> ${teks}</p>`;
-      input.value = '';
-      list.scrollTop = list.scrollHeight;
+      const inp = document.getElementById('chatInput');
+      if (!inp.value.trim()) return;
+      const box = document.getElementById('chatMessages');
+      box.innerHTML += `<p style="margin-top:8px;"><b>${currentUser.nama}:</b> ${inp.value.trim()}</p>`;
+      inp.value = '';
     }
 
-    function renderPengumumanWarga() {
-      const container = document.getElementById('wargaPengumumanList');
-      container.innerHTML = pengumumanList.map(p => `
-        <div class="info-item">
-          <strong>${p.judul}</strong>
-          <p>${p.isi}</p>
+    function renderWargaInfo() {
+      document.getElementById('wargaInfoList').innerHTML = infoList.map(i => `
+        <div class="data-box">
+          <strong>${i.judul}</strong>
+          <span>${i.isi}</span>
         </div>
       `).join('');
     }
 
-    function switchAdminTab(tab, btn) {
-      ['warga', 'surat', 'laporan', 'info'].forEach(t => {
-        document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
+    function switchAdminTab(sec, btn) {
+      ['warga', 'surat', 'laporan', 'info'].forEach(s => {
+        document.getElementById(`admin-sec-${s}`).classList.toggle('hidden', s !== sec);
       });
-      document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
     }
 
-    function renderAdminData() {
+    function renderAdmin() {
       document.getElementById('adminWargaList').innerHTML = wargaList.map(w => `
-        <div class="list-row">
-          <strong>${w.nama}</strong> (${w.alamat})<br/>
-          <small style="color:var(--muted);">${w.email}</small>
-        </div>
+        <div class="admin-row"><strong>${w.nama}</strong> (${w.alamat})<br/><small style="color:var(--text-muted);">${w.email}</small></div>
       `).join('');
 
       document.getElementById('adminSuratList').innerHTML = suratList.length
-        ? suratList.map(s => `<div class="list-row"><strong>${s.jenis}</strong><br/>Pemohon: ${s.nama} (${s.alamat})<br/>Ket: ${s.ket}<br/><small>${s.waktu}</small></div>`).join('')
-        : '<p style="color:var(--muted); font-size:0.9rem;">Belum ada permohonan surat masuk.</p>';
+        ? suratList.map(s => `<div class="admin-row"><strong>${s.jenis}</strong><br/>${s.nama} (${s.alamat})<br/>Ket: ${s.ket}</div>`).join('')
+        : '<p style="color:var(--text-muted); font-size:0.9rem;">Belum ada permohonan surat.</p>';
 
       document.getElementById('adminLaporanList').innerHTML = laporanList.length
-        ? laporanList.map(l => `<div class="list-row"><strong>${l.nama} (${l.alamat})</strong><br/>${l.isi}<br/><small>${l.waktu}</small></div>`).join('')
-        : '<p style="color:var(--muted); font-size:0.9rem;">Belum ada laporan masuk.</p>';
+        ? laporanList.map(l => `<div class="admin-row"><strong>${l.nama} (${l.alamat})</strong><br/>${l.isi}</div>`).join('')
+        : '<p style="color:var(--text-muted); font-size:0.9rem;">Belum ada laporan masuk.</p>';
 
-      document.getElementById('adminInfoList').innerHTML = pengumumanList.map(p => `
-        <div class="list-row">
-          <strong>${p.judul}</strong><br/>${p.isi}
-        </div>
+      document.getElementById('adminInfoList').innerHTML = infoList.map(i => `
+        <div class="admin-row"><strong>${i.judul}</strong><br/>${i.isi}</div>
       `).join('');
     }
 
     function terbitkanPengumuman() {
-      const judul = document.getElementById('judulInfoAdmin').value.trim();
-      const isi = document.getElementById('isiInfoAdmin').value.trim();
-      if (!judul || !isi) {
-        showToast('Isi judul dan isi pengumuman.');
-        return;
-      }
-      pengumumanList.unshift({ judul, isi });
-      saveAllData();
-      document.getElementById('judulInfoAdmin').value = '';
-      document.getElementById('isiInfoAdmin').value = '';
-      renderAdminData();
-      showToast('Pengumuman berhasil diterbitkan.');
+      const judul = document.getElementById('adminJudulInfo').value.trim();
+      const isi = document.getElementById('adminIsiInfo').value.trim();
+      if (!judul || !isi) return showToast('Isi judul dan isi pengumuman.');
+      infoList.unshift({ judul, isi });
+      saveData();
+      document.getElementById('adminJudulInfo').value = '';
+      document.getElementById('adminIsiInfo').value = '';
+      renderAdmin();
+      showToast('Pengumuman diterbitkan.');
     }
 
-    // Daftarkan Service Worker untuk PWA
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
